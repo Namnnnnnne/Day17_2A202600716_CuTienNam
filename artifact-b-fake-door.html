@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LectureNote AI — Beta</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f7fa;
+      color: #1a1a2e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background: #fff;
+      border-bottom: 1px solid #e8ecf0;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 2px 8px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 24px 48px;
+      max-width: 680px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2563eb;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 99px;
+      padding: 4px 14px;
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+    h1 span { color: #2563eb; }
+
+    .subtitle {
+      font-size: 18px;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 40px;
+      text-align: left;
+      width: 100%;
+      max-width: 400px;
+    }
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      color: #334155;
+    }
+    .feature .icon {
+      width: 22px;
+      height: 22px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* ── CTA ── */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.12s, box-shadow 0.18s;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      letter-spacing: 0.2px;
+    }
+    .cta-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+    }
+    .cta-btn:active { transform: translateY(0); }
+
+    .social-proof {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .social-proof strong { color: #475569; }
+
+    /* ── WAITLIST SCREEN ── */
+    .waitlist-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 24px;
+      max-width: 480px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+    }
+
+    .check-circle {
+      width: 72px;
+      height: 72px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 24px;
+    }
+
+    .waitlist-screen h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .waitlist-screen p {
+      font-size: 16px;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .email-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .email-input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 15px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s;
+      color: #0f172a;
+    }
+    .email-input:focus { border-color: #2563eb; }
+
+    .submit-btn {
+      width: 100%;
+      background: #2563eb;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .submit-btn:hover { background: #1d4ed8; }
+
+    .privacy-note {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* ── SUCCESS ── */
+    .success-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 24px;
+      flex: 1;
+    }
+    .success-screen h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 24px 0 12px;
+    }
+    .success-screen p { font-size: 16px; color: #475569; line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #94a3b8;
+      border-top: 1px solid #e8ecf0;
+      background: #fff;
+    }
+
+    /* ── UTILS ── */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <span>🎓</span> LectureNote AI
+      <span class="badge">BETA</span>
+    </div>
+    <div style="font-size:13px; color:#64748b;">Miễn phí trong giai đoạn beta</div>
+  </nav>
+
+  <!-- HERO SCREEN -->
+  <div class="hero" id="heroScreen">
+    <div class="tag">✦ Hỗ trợ tiếng Việt &amp; tiếng Anh</div>
+
+    <h1>Biến ghi âm bài giảng thành<br/><span>ghi chú + quiz trong 5 phút.</span></h1>
+
+    <p class="subtitle">
+      Upload file ghi âm — nhận lại ghi chú có cấu trúc<br/>
+      và 10 câu MCQ ôn tập ngay. Không cần nghe lại.
+    </p>
+
+    <div class="features">
+      <div class="feature">
+        <div class="icon">✓</div>
+        Transcript tiếng Việt / Anh tự động, kèm dấu thời gian
+      </div>
+      <div class="feature">
+        <div class="icon">✓</div>
+        Ghi chú phân cấp theo chủ đề — dễ ôn, dễ tra cứu
+      </div>
+      <div class="feature">
+        <div class="icon">✓</div>
+        10 câu MCQ từ nội dung bài — ôn thi chủ động ngay
+      </div>
+    </div>
+
+    <button class="cta-btn" onclick="showWaitlist()">
+      ☁ Upload ghi âm miễn phí ngay →
+    </button>
+
+    <p class="social-proof">
+      <strong>47 sinh viên</strong> đã đăng ký trong tuần này
+    </p>
+  </div>
+
+  <!-- WAITLIST SCREEN -->
+  <div class="waitlist-screen" id="waitlistScreen">
+    <div class="check-circle">⏳</div>
+    <h2>Gần xong rồi!</h2>
+    <p>
+      Chúng tôi đang xử lý hàng đợi — nhập email để nhận kết quả<br/>
+      sớm nhất và được thông báo khi tính năng mở rộng.
+    </p>
+
+    <form class="email-form" onsubmit="handleSubmit(event)">
+      <input
+        type="email"
+        class="email-input"
+        id="emailInput"
+        placeholder="email của bạn..."
+        required
+      />
+      <button type="submit" class="submit-btn">Đăng ký nhận kết quả sớm</button>
+    </form>
+
+    <p class="privacy-note">🔒 Không spam. Chỉ gửi kết quả và cập nhật sản phẩm.</p>
+  </div>
+
+  <!-- SUCCESS SCREEN -->
+  <div class="success-screen" id="successScreen">
+    <div class="check-circle" style="background:#dbeafe; font-size:36px;">🎉</div>
+    <h2>Bạn đã vào danh sách!</h2>
+    <p>
+      Chúng tôi sẽ liên hệ qua email trong vòng 24 giờ.<br/>
+      Nếu không thấy, kiểm tra thư mục <strong>Spam</strong> nhé.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    LectureNote AI — Prototype Beta · Dữ liệu chỉ dùng để cải thiện sản phẩm · Không chia sẻ bên thứ ba
+  </footer>
+
+  <script>
+    function showWaitlist() {
+      document.getElementById('heroScreen').style.display = 'none';
+      var ws = document.getElementById('waitlistScreen');
+      ws.style.display = 'flex';
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      var email = document.getElementById('emailInput').value;
+      // In a real test: send to Google Sheets via Apps Script
+      // fetch('YOUR_GOOGLE_APPS_SCRIPT_URL', { method: 'POST', body: JSON.stringify({ email, ts: new Date().toISOString() }) });
+      console.log('Waitlist signup:', email);
+
+      document.getElementById('waitlistScreen').style.display = 'none';
+      var ss = document.getElementById('successScreen');
+      ss.style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
